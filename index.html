@@ -1,12 +1,4 @@
 <title>Universo Bellcroft</title>
-<meta name="description" content="Personajes, lugares, secretos y el anillo del Umbral: el mundo de Bellcroft Academy.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Universo Bellcroft">
-<meta property="og:title" content="Universo Bellcroft · Bellcroft Academy">
-<meta property="og:description" content="Entra en la academia: personajes, lugares, secretos y el anillo del Umbral.">
-<meta property="og:url" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/"><meta property="og:image" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/og.jpg">
-<link rel="icon" href="portada.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -103,6 +95,21 @@ textarea{min-height:130px}
 .gui .ga{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:.86rem}.gui .gl{margin:4px 0 0;padding-left:18px;font-family:var(--serif);font-style:italic}.gui .gl li,.gui .ga li{margin:2px 0}.gui .gt{margin:6px 0 0;font-size:.9rem}
 .idn{margin:10px 0 0;font-size:.88rem}.idn dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:6px 0 0}.idn dt{color:var(--mute)}.idn dd{margin:0}.idn .pp::after{content:' ✎';color:var(--brass)}.idn small{display:block;color:var(--mute);margin-top:6px}
 @media(max-width:640px){.sumr{grid-template-columns:44px minmax(0,1fr)}.hero{grid-template-columns:1fr}.chs button{grid-template-columns:48px minmax(0,1fr)}.chs .w{display:none}}
+
+.pgm{display:flex;align-items:center;gap:10px;margin:1.1em 0 .9em;color:var(--mute);font:500 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;scroll-margin-top:90px}
+.pgm::before,.pgm::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.pgn{font:500 .72rem var(--sans);color:var(--mute);margin-left:8px;white-space:nowrap}
+.goform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.goform input{width:92px;padding:6px 8px;font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+#rb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--green);color:var(--on);border-top:2px solid var(--brass);padding:6px max(12px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom,0px))}
+#rb .pr{height:3px;background:#ffffff26;margin:-6px -12px 6px}#rb .pr i{display:block;height:100%;width:0;background:var(--brass)}
+#rb .rw{max-width:1040px;margin:0 auto;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#rb button{font:500 .78rem var(--sans);background:#ffffff14;border:1px solid #ffffff2e;border-radius:99px;color:#f0ead6;padding:6px 12px;cursor:pointer}
+#rb button:hover{background:#ffffff2e}#rb .pi{font:600 .85rem var(--sans);min-width:150px;text-align:center}
+body.rm .top,body.rm #stat{display:none}
+body.rm main{margin-top:22px}
+body.rm .read{font-size:var(--fs,1.35rem);line-height:1.8}
+body.rm .bar{display:none}
+body{padding-bottom:84px}
 </style>
 <div class="top"><div class="in"><div class="brand" data-k="inicio" style="cursor:pointer"><div class="crest">B</div><div><b>Universo Bellcroft</b><small>Bellcroft Academy · El anillo del Umbral</small></div></div><nav id="nav"></nav></div></div>
 <main id="main"></main>
@@ -142,13 +149,30 @@ function guionHTML(id){const g=(D.guion||{})[id];if(!g||!g.length)return "";cons
 function members(key){return D.chars.map(c=>get("char",c)).filter(c=>(c.circle||"").toLowerCase().includes(key.toLowerCase()))}
 function memberList(key){const L=members(key);if(!L.length)return "<p><i>Sin miembros asignados.</i></p>";return `<div class="mem">${L.map(c=>{const t=/confirmar/i.test(c.circle||"");return `<span class="mchip${t?" tbc":""}" title="${esc(c.role)}${t?" · por confirmar":""}">${c.img?`<img src="${esc(c.img)}" alt="">`:`<b>${esc((c.name||"?")[0])}</b>`}${esc(c.name)}${t?" *":""}</span>`}).join("")}</div>`}
 function photo(o){return `<div class="photo">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.name)}">`:"Sin imagen"}</div>`}
-function render(){if(!D)return;nav();const k=cur(),m=$("#main");
+let RM=false;try{RM=localStorage.getItem("bc_rm")=="1"}catch(e){}
+let GOPG=null;
+const pgEnd=i=>(D.chapters[i+1]?D.chapters[i+1].pg-1:(D.pages||317));
+function chByPage(p){let r=0;D.chapters.forEach((c,i)=>{if(c.pg<=p)r=i});return r}
+function paras(x,i){const s=x.pg,e=pgEnd(i),P=x.text.split(/\n\n+/),tot=P.reduce((a,q)=>a+q.split(/\s+/).length,0)||1;let acc=0,last=0,out="";
+ P.forEach((q,j)=>{const f=acc/tot;let pg=Math.min(e,s+Math.floor(f*(e-s+1)));if(j==0)pg=s;if(pg!=last){out+=`<div class="pgm" data-pg="${pg}">pág. ${pg}</div>`;last=pg}acc+=q.split(/\s+/).length;out+=`<p>${esc(q)}</p>`});return out}
+function rbar(i){return `<div id="rb"><div class="pr"><i id="rbp"></i></div><div class="rw">${D.chapters[i-1]?`<button data-ch="${D.chapters[i-1].id}" aria-label="Capítulo anterior">‹</button>`:""}<span class="pi" id="rbi">Pág. ${D.chapters[i].pg} / ${D.pages||317}</span>${D.chapters[i+1]?`<button data-ch="${D.chapters[i+1].id}" aria-label="Capítulo siguiente">›</button>`:""}<button data-fs="-1">A−</button><button data-fs="1">A+</button><button id="th" aria-label="Tema">◐</button><button data-rm="1">${RM?"✕ Salir del modo lectura":"Modo lectura"}</button></div></div>`}
+function afterRead(i){if(GOPG){const el=document.querySelector('.pgm[data-pg="'+GOPG+'"]')||document.querySelector('.pgm');GOPG=null;if(el)el.scrollIntoView({block:"start"})}trackPg()}
+function trackPg(){const L=[...document.querySelectorAll(".pgm")];if(!L.length)return;let p=+L[0].dataset.pg;for(const el of L){if(el.getBoundingClientRect().top<innerHeight*.4)p=+el.dataset.pg;else break}
+ const T=D.pages||317,a=$("#rbi"),b=$("#rbp");if(a)a.textContent="Pág. "+p+" / "+T;if(b)b.style.width=(p/T*100)+"%";
+ try{const id=(location.hash.split("-")[1]||"");localStorage.setItem("bc_pos",JSON.stringify({id,pg:p}))}catch(e){}}
+let _tk=0;addEventListener("scroll",()=>{if(_tk)return;_tk=requestAnimationFrame(()=>{_tk=0;if($("#rb"))trackPg()})},{passive:true});
+function savedPos(){try{return JSON.parse(localStorage.getItem("bc_pos")||"null")}catch(e){return null}}
+function resumeBtn(){const s=savedPos();if(!s||!s.id||!D.chapters.some(c=>c.id==s.id))return "";return `<button class="btn" data-resume="1">Continuar en la pág. ${s.pg}</button>`}
+function goForm(){return `<div class="goform"><label for="gp">Ir a la página</label><input type="number" id="gp" min="1" max="${D.pages||317}" placeholder="1–${D.pages||317}"><button class="btn p" data-gop="1">Ir</button>${resumeBtn()}</div>`}
+function openPg(p){p=Math.max(1,Math.min(D.pages||317,p|0));const i=chByPage(p),c=D.chapters[i];if(p<c.pg)p=c.pg;
+ const x=get("ch",c),s=c.pg,e=pgEnd(i);GOPG=p;const same=location.hash=="#capitulos-"+c.id;location.hash="capitulos-"+c.id;if(same)render()}
+function render(){if(!D)return;nav();const k=cur(),m=$("#main");document.body.classList.toggle("rm",RM&&k=="capitulos"&&/^#capitulos-./.test(location.hash));
  if(k=="inicio"){const s=get("summary",{id:"s",text:D.summary});
   const first=(D.chapters[0]||{}).id||"";
   const TI={capitulos:"carta_porche_2.jpg",personajes:"baile_christian_grace_2.jpg",circulos:"copa_estandartes.jpg",anillo:"anillo_piedras.jpg",elite:"ritual_umbral.jpg",lugares:"p_palacio_ashenford.jpg",tradiciones:"eric_torneo.jpg",cronologia:"hermanos_1815b.jpg",resumenes:"p_aula_blackwell.jpg"};
   const SC=[["p_umbral.jpg","El Umbral","Veritas hic sola: aquí solo la verdad. Dentro nadie puede mentir.","lugares"],["p_tejado_capilla.jpg","El tejado de la capilla","Chocolate de naranja, cohetes y un anillo que se enfría.","lugares"],["baile_christian_grace_2.jpg","El baile de primavera","Un baile antes de que se acabe todo.","galeria"],["carta_porche_2.jpg","La carta","Dos sobres lacrados y una sonrisa para que nadie se preocupe.","galeria"],["anillo_mano.jpg","El anillo","Siete piedras, un puente y un precio por cada deseo.","anillo"]];
   const sc=SC[Math.floor(Math.random()*SC.length)];
-  m.innerHTML=`<div class="ban"><img src="p_umbral.jpg" alt=""><div class="cap"><small>Libro I</small><h1>Bellcroft Academy</h1><p>El anillo del Umbral</p><button class="btn p" data-ch="${first}">Empezar a leer</button><button class="btn" data-k="personajes">Conocer a los personajes</button><button class="btn" data-k="trailer">▶ Ver el tráiler</button></div></div>
+  m.innerHTML=`<div class="ban"><img src="p_umbral.jpg" alt=""><div class="cap"><small>Libro I</small><h1>Bellcroft Academy</h1><p>El anillo del Umbral</p><button class="btn p" data-ch="${first}">Empezar a leer</button>${resumeBtn()}<button class="btn" data-k="personajes">Conocer a los personajes</button><button class="btn" data-k="trailer">▶ Ver el tráiler</button></div></div>
   <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${TABS.slice(1,11).filter(x=>x[0]!="trailer").map(([t,l])=>`<button class="tile" data-k="${t}">${TI[t]?`<div class="ti"><img src="${TI[t]}" alt="" loading="lazy"></div>`:""}<b>${l}</b><span>${tileSub(t)}</span></button>`).join("")}</div>
   <div class="hero"><img src="portada.jpg" alt="Portada de Bellcroft Academy: El anillo del Umbral"><div><p class="tag">De qué trata</p><p>${esc(s.text)}</p>${edBtn("summary","s")}</div></div>
   <div class="srch"><input type="search" id="gq" placeholder="Buscar un personaje, un lugar, una escena o una palabra del libro…" autocomplete="off"><div class="res" id="gres"></div></div>
@@ -163,9 +187,9 @@ function render(){if(!D)return;nav();const k=cur(),m=$("#main");
  else if(k=="resumenes"){m.innerHTML=`<h2>Resúmenes</h2><p class="lead">La historia entera y cada capítulo en pocas líneas. Pulsa un capítulo para leerlo.</p><details class="full"><summary>La historia completa (con spoilers)</summary><p>${esc(D.full||"")}</p></details><div>${D.chapters.map(x=>{x=get("ch",x);return `<button class="sumr" data-ch="${x.id}"><span class="n">${esc(x.num.length>3?(x.num=="Prólogo"?"Pról.":x.num):x.num.padStart(2,"0"))}</span><span class="t">${esc(x.title)}</span><p>${esc(x.sum||"")}</p></button>`}).join("")}</div>`}
  else if(k=="capitulos"){const id=(location.hash.split("-")[1])||"";const i=D.chapters.findIndex(x=>x.id==id);
   if(i<0){const f=($("#q")||{}).value||"";
-   m.innerHTML=`<h2>Capítulos</h2><p class="lead">${D.chapters.length} piezas: prólogo, capítulos numerados y coda, por orden de lectura.</p><div class="chs">${D.chapters.map(x=>{x=get("ch",x);const w=x.text.split(/\s+/).length;return `<button data-ch="${x.id}"><span class="n">${esc(x.num.length>3?x.num:x.num.padStart(2,"0"))}</span><span class="t">${esc(x.title)}</span><span class="w">${w.toLocaleString("es")} palabras</span></button>`}).join("")}</div>`;}
+   m.innerHTML=`<h2>Capítulos</h2><p class="lead">${D.chapters.length} piezas: prólogo, capítulos numerados y coda, por orden de lectura. El libro tiene ${D.pages||317} páginas en el borrador impreso (6×9 pulgadas): los números de página coinciden con el PDF.</p>${goForm()}<div class="chs">${D.chapters.map(x=>{x=get("ch",x);const w=x.text.split(/\s+/).length;return `<button data-ch="${x.id}"><span class="n">${esc(x.num.length>3?x.num:x.num.padStart(2,"0"))}</span><span class="t">${esc(x.title)}<span class="pgn">pág. ${x.pg}</span></span><span class="w">${w.toLocaleString("es")} palabras</span></button>`}).join("")}</div>`;}
   else{const x=get("ch",D.chapters[i]);const p=D.chapters[i-1],n=D.chapters[i+1];
-   m.innerHTML=`<div class="bar"><button class="btn" data-back="1">← Índice</button>${p?`<button class="btn" data-ch="${p.id}">‹ Anterior</button>`:""}${n?`<button class="btn" data-ch="${n.id}">Siguiente ›</button>`:""}<button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="1">A+</button>${canEdit?`<button class="btn" data-ed="ch:${x.id}">Editar texto</button>`:""}</div><p class="tag" style="text-align:center">${esc(x.num.length>3?x.num:"Capítulo "+x.num)}</p><h2 style="text-align:center;margin-bottom:22px">${esc(x.title)}</h2><div class="read">${x.text.split(/\n\n+/).map(q=>`<p>${esc(q)}</p>`).join("")}</div><div class="bar" style="justify-content:center;margin-top:30px">${n?`<button class="btn p" data-ch="${n.id}">Siguiente: ${esc(n.title)} ›</button>`:""}</div>`;scrollTo(0,0)}}
+   m.innerHTML=`<div class="bar"><button class="btn" data-back="1">← Índice</button>${p?`<button class="btn" data-ch="${p.id}">‹ Anterior</button>`:""}${n?`<button class="btn" data-ch="${n.id}">Siguiente ›</button>`:""}<button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="1">A+</button><button class="btn p" data-rm="1">Modo lectura</button>${canEdit?`<button class="btn" data-ed="ch:${x.id}">Editar texto</button>`:""}</div><p class="tag" style="text-align:center">${esc(x.num.length>3?x.num:"Capítulo "+x.num)} · págs. ${x.pg}–${pgEnd(i)}</p><h2 style="text-align:center;margin-bottom:22px">${esc(x.title)}</h2><div class="read">${paras(x,i)}</div><div class="bar" style="justify-content:center;margin-top:30px">${n?`<button class="btn p" data-ch="${n.id}">Siguiente: ${esc(n.title)} ›</button>`:""}</div>${rbar(i)}`;scrollTo(0,0);afterRead(i)}}
  else if(k=="personajes")m.innerHTML=`<h2>Personajes</h2><p class="lead">El elenco de Bellcroft, con su Círculo y su papel en la historia.</p><div class="grid">${D.chars.map(c=>{c=get("char",c);return `<div class="card">${photo(c)}<h3>${esc(c.name)}</h3><div class="tag">${esc(c.role)}</div><div class="note">${esc(c.circle)}</div><p>${esc(c.bio)}</p>${identHTML(c.id)}${guionHTML(c.id)}${canEdit?`<div class="row"><button class="btn" data-ed="char:${c.id}">Editar</button><button class="btn" data-up="char:${c.id}">Subir foto</button></div>`:""}</div>`}).join("")}</div>`;
  else if(k=="circulos")m.innerHTML=`<h2>Los cuatro Círculos</h2><p class="lead">Cuatro Círculos, uno por cada familia fundadora de Bellcroft. Comunidades académicas a las que se pertenece durante cinco cursos y, si se quiere, toda la vida.</p><div class="grid">${D.circles.map(c=>{c=get("circ",c);return `<div class="card circ" style="--c:${esc(c.color)}"><h3>${esc(c.name)}</h3><div class="tag">${esc(c.theme)}</div><p><b>Familia fundadora:</b> ${esc(c.family)}</p><p><b>Insignia:</b> ${esc(c.sign)} · ${esc(c.colorname)}</p><p><b>Residencia:</b> ${esc(c.residence)}</p><p><b>Clases:</b> ${esc(c.classes)}</p><p>${esc(c.desc)}</p><p><b>Miembros:</b></p>${memberList("Círculo "+c.name)}${edBtn("circ",c.id)}</div>`}).join("")}</div><h2 style="margin-top:34px">Fuera de los cuatro Círculos</h2><div class="grid"><div class="card"><h3>Círculo del Umbral</h3><div class="tag">Sociedad secreta</div>${memberList("Círculo del Umbral")}</div><div class="card"><h3>Profesorado y personal</h3>${memberList("Profesorado")}${memberList("Personal")}</div></div><p class="note" style="margin-top:12px">* Asignación por confirmar: no consta en el libro todavía. Se cambia desde la ficha del personaje (campo Círculo).</p><h2 style="margin-top:34px">Tramas</h2><div class="list">${D.plots.map(p=>{p=get("plot",p);return `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${edBtn("plot",p.id)}</div>`}).join("")}</div>`;
  else if(SIMPLE[k]){const[kind,t,lead,lay]=SIMPLE[k];const arr=D[KINDS[kind][0]];
@@ -180,6 +204,9 @@ function tileSub(t){return {capitulos:D.chapters.length+" piezas",resumenes:"Cad
 document.addEventListener("click",e=>{const t=e.target;
  const go=t.closest("[data-go]");if(go){location.hash=go.dataset.go;return}
  const k=t.closest("[data-k]");if(k){location.hash=k.dataset.k;return}
+ const rm=t.closest("[data-rm]");if(rm){RM=!RM;try{localStorage.setItem("bc_rm",RM?"1":"0")}catch(e){}const y=scrollY;render();scrollTo(0,y);return}
+ if(t.closest("[data-resume]")){const s=savedPos();if(s)openPg(s.pg);return}
+ if(t.closest("[data-gop]")){const v=parseInt(($("#gp")||{}).value);if(v)openPg(v);return}
  if(t.id=="th"){const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";return}
  const c=t.closest("[data-ch]");if(c){location.hash="capitulos-"+c.dataset.ch;return}
  if(t.dataset.back){location.hash="capitulos";return}
