@@ -1,0 +1,189 @@
+<title>Universo Bellcroft</title>
+<meta name="description" content="Personajes, lugares, secretos y el anillo del Umbral: el mundo de Bellcroft Academy.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Universo Bellcroft">
+<meta property="og:title" content="Universo Bellcroft · Bellcroft Academy">
+<meta property="og:description" content="Entra en la academia: personajes, lugares, secretos y el anillo del Umbral.">
+<meta property="og:url" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/"><meta property="og:image" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ainhoapereiras-bot.github.io/universo-bellcroft/og.jpg">
+<link rel="icon" href="portada.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Concepto: club de caballeros británico actual. Verde carreras, latón y papel crema; rejilla limpia, serif de editorial. */
+:root{--bg:#f2eee6;--panel:#fbf9f4;--fg:#1d231f;--mute:#667068;--line:#d9d2c3;--green:#173a2c;--green2:#245341;--brass:#a8843d;--burg:#6d1f2f;--on:#f6f1e6;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--panel:#17211b;--fg:#ece6d8;--mute:#9aa69c;--line:#2c3a31;--green:#0b1f17;--green2:#1b4636;--brass:#c9a55a;--burg:#d98a98;--on:#f6f1e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101712;--panel:#17211b;--fg:#ece6d8;--mute:#9aa69c;--line:#2c3a31;--green:#0b1f17;--green2:#1b4636;--brass:#c9a55a;--burg:#d98a98;--on:#f6f1e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.top{background:var(--green);color:var(--on);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--brass);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.in{max-width:1040px;margin:0 auto}
+.brand{display:flex;gap:12px;align-items:center;padding:16px 0 8px}
+.crest{width:38px;height:44px;border:1.5px solid var(--brass);border-radius:3px 3px 20px 20px;display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--brass);flex:none}
+.brand b{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+.brand small{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#cfc29c}
+.top{position:sticky;top:0;z-index:30;box-shadow:0 6px 18px #0004}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 10px}
+nav button{font:500 .78rem var(--sans);letter-spacing:.07em;text-transform:uppercase;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:99px;color:#e4dec9;padding:8px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{background:#ffffff24;color:#fff}
+nav button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+nav button[aria-current=true]{background:var(--brass);border-color:var(--brass);color:#16130a;font-weight:600}
+nav #th{margin-left:auto;padding:8px 12px;background:none}
+@media(max-width:820px){.brand{padding:12px 0 4px}nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}nav::-webkit-scrollbar{display:none}nav[data-end="1"]{-webkit-mask-image:none;mask-image:none}nav button{scroll-snap-align:center;flex:none}nav #th{margin-left:0}}
+main{max-width:1040px;margin:28px auto 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4.5vw,2.5rem);margin:0 0 6px;color:var(--green);letter-spacing:-.01em}
+:root[data-theme="dark"] h2{color:var(--brass)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--brass)}}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.hero img{width:100%;display:block;border:1px solid var(--line);box-shadow:0 14px 34px #0003}
+.hero p{font-family:var(--serif);font-size:1.2rem;line-height:1.6;max-width:56ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:24px}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--brass);padding:12px 14px;text-align:left;font:inherit;color:var(--fg);cursor:pointer}
+.tile b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--green)}
+:root[data-theme="dark"] .tile b{color:var(--brass)}
+.tile span{color:var(--mute);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px;min-width:0}
+.card h3{font-family:var(--serif);font-size:1.3rem;margin:10px 0 2px;font-weight:600}
+.mem{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.mchip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px 2px 2px;background:#fff8}.mchip img,.mchip b{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;display:inline-flex;align-items:center;justify-content:center;background:var(--brass);color:#fff;font-size:.7rem}.mchip.tbc{border-style:dashed;opacity:.85}
+.tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.card p{margin:8px 0 0}
+.photo{aspect-ratio:4/5;background:var(--line);display:grid;place-items:center;color:var(--mute);font-size:.8rem;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.circ{border-top:6px solid var(--c)}
+.list{display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);padding:12px 16px}
+.item h3{font-family:var(--serif);font-size:1.2rem;margin:0}
+.item p{margin:4px 0 0}
+.tl{border-left:2px solid var(--brass);margin-left:6px;padding-left:20px;display:grid;gap:14px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-27px;top:6px;width:10px;height:10px;background:var(--bg);border:2px solid var(--brass);border-radius:50%}
+.tl b{font-family:var(--serif);font-size:1.15rem}
+.btn{font:inherit;font-size:.82rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:5px 11px;cursor:pointer}
+.btn.p{background:var(--green2);color:#fff;border-color:var(--green2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+textarea,input[type=text],input[type=search]{width:100%;font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:9px}
+textarea{min-height:130px}
+.chs{border-top:2px solid var(--green)}
+.chs button{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px;cursor:pointer}
+.chs button:hover{background:var(--panel)}
+.chs .n{font-family:var(--serif);font-size:1.3rem;color:var(--brass);font-weight:600}
+.chs .t{font-family:var(--serif);font-size:1.2rem}
+.chs .w{color:var(--mute);font-size:.78rem}
+.read{max-width:64ch;margin:0 auto;font-family:var(--serif);font-size:var(--fs,1.25rem);line-height:1.7}
+.read p{margin:0 0 .9em;text-indent:1.3em}
+.read p:first-child{text-indent:0}
+.read p:first-child::first-letter{font-size:3.2em;float:left;line-height:.85;padding:6px 8px 0 0;color:var(--burg)}
+.note{color:var(--mute);font-size:.82rem}
+.bar{display:flex;gap:8px;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+.ban{position:relative;margin:0 0 26px;overflow:hidden;border:1px solid var(--line);background:#0b1f17;min-height:280px;display:grid;align-items:end}
+.ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.82}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0b1f17ee 8%,#0b1f1700 70%)}
+.ban .cap{position:relative;z-index:1;padding:28px clamp(18px,4vw,40px);color:#f6f1e6}
+.ban .cap small{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#d9c48a}
+.ban .cap h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:6px 0 8px}
+.ban .cap p{font-family:var(--serif);font-style:italic;font-size:1.15rem;margin:0 0 16px;color:#efe6cd}
+.ban .btn{border-color:#d9c48a88;color:#f6f1e6;padding:8px 16px;margin-right:8px}
+.ban .btn.p{background:var(--brass);border-color:var(--brass);color:#14120a}
+.srch{margin:22px 0 0}.srch input{font-size:1rem;padding:11px 14px}
+.res{display:grid;gap:8px;margin-top:10px}.res button{text-align:left;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);padding:9px 12px;cursor:pointer}
+.res b{font-family:var(--serif);font-size:1.05rem}.res span{display:block;color:var(--mute);font-size:.8rem}
+.tile{padding:0 0 12px;overflow:hidden}.tile .ti{aspect-ratio:16/9;background:var(--line);overflow:hidden;margin-bottom:10px}.tile .ti img{width:100%;height:100%;object-fit:cover;display:block}.tile b,.tile span{padding:0 14px}
+.feat{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line)}
+.feat img{width:100%;display:block}.feat div{padding:18px 22px 18px 0}.feat h3{font-family:var(--serif);font-size:1.5rem;margin:4px 0 6px}
+@media(max-width:640px){.feat{grid-template-columns:1fr}.feat div{padding:0 16px 16px}}
+.sumr{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:var(--fg);text-align:left;width:100%}
+.sumr:hover{background:var(--panel)}.sumr .n{font-family:var(--serif);font-size:1.5rem;color:var(--brass);font-weight:600;grid-row:span 2}
+.sumr .t{font-family:var(--serif);font-size:1.2rem;font-weight:600}.sumr p{margin:0;color:var(--mute)}
+.full{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--burg);padding:14px 18px;margin:0 0 22px}.full summary{cursor:pointer;font-family:var(--serif);font-size:1.15rem;font-weight:600}.full p{font-family:var(--serif);font-size:1.12rem;line-height:1.65;margin:10px 0 0}
+@media(max-width:640px){.sumr{grid-template-columns:44px minmax(0,1fr)}.hero{grid-template-columns:1fr}.chs button{grid-template-columns:48px minmax(0,1fr)}.chs .w{display:none}}
+</style>
+<div class="top"><div class="in"><div class="brand" data-k="inicio" style="cursor:pointer"><div class="crest">B</div><div><b>Universo Bellcroft</b><small>Bellcroft Academy · El anillo del Umbral</small></div></div><nav id="nav"></nav></div></div>
+<main id="main"></main>
+<p class="note in" id="stat" style="max-width:1040px;margin:16px auto 0"></p>
+<script>
+const TABS=[["inicio","Inicio"],["capitulos","Capítulos"],["resumenes","Resúmenes"],["personajes","Personajes"],["circulos","Círculos"],["anillo","El anillo"],["elite","La élite"],["lugares","Lugares"],["tradiciones","Tradiciones"],["cronologia","Cronología"],["torneo","La Copa"],["galeria","Galería"]];
+const SIMPLE={anillo:["ring","El anillo","Siete piedras, un puente y un precio por cada deseo.","grid"],elite:["sect","La élite y el Círculo del Umbral","La sociedad secreta que busca la torre donde nadie miente.","list"],lugares:["place","Lugares","Escenarios de Bellcroft y alrededores.","list"],tradiciones:["trad","Tradiciones y torneos","Competiciones, bailes y fiestas que dan vida al colegio.","list"],cronologia:["time","Cronología","De 1795 al desenlace.","tl"]};
+const KINDS={char:["chars",["name","role","circle","bio"]],circ:["circles",["name","theme","family","sign","colorname","residence","classes","desc"]],plot:["plots",["title","text"]],place:["places",["name","text"]],ring:["ring",["name","text"]],sect:["sect",["name","text"]],trad:["trad",["name","text"]],time:["time",["name","text"]],copa:["copa",["name","text"]],ch:["chapters",["num","title","text"]],summary:[null,["text"]]};
+let D=null,db=null,assets=null,canEdit=false,ov={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,o)=>Object.assign({},o,ov[k+":"+o.id]||{});
+const cur=()=>(location.hash||"#inicio").slice(1).split("-")[0];
+async function save(kind,id,patch){
+  ov[kind+":"+id]=Object.assign({},ov[kind+":"+id]||{},patch);
+  if(db){try{await db.collection("edits").doc(kind+"_"+id).set(ov[kind+":"+id]);$("#stat").textContent="Guardado.";}catch(e){$("#stat").textContent="No se pudo guardar: "+(e.code||e.message);}}
+  else $("#stat").textContent="Edición solo en esta sesión: no hay guardado disponible.";
+  render();
+}
+async function boot(){
+  if(!/^#capitulos-/.test(location.hash))location.hash="inicio";
+  D=await (await fetch("data.json",{cache:"no-cache"})).json();render();
+  try{const c=window.claude;db=await c.use("db");assets=await c.use("assets");const u=await c.use("user");canEdit=(await u?.canEdit?.())??false;
+    if(db){const s=await Promise.race([db.collection("edits").get(),new Promise(r=>setTimeout(()=>r(null),10000))]);
+      if(s)(s.docs||[]).forEach(d=>{ov[d.id.replace("_",":")]=d.data()});}
+  }catch(e){}
+  render();
+}
+function nav(){const n=$("#nav");const sl=n.scrollLeft;n.innerHTML=TABS.map(([k,l])=>`<button data-k="${k}" aria-current="${cur()==k}">${l}</button>`).join("")+`<button id="th" aria-label="Cambiar tema claro u oscuro" title="Tema">◐</button>`;
+ n.scrollLeft=sl;const a=n.querySelector('[aria-current=true]');if(a&&n.scrollWidth>n.clientWidth+4){n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2)}
+ const ed=()=>{n.dataset.end=(n.scrollLeft+n.clientWidth>=n.scrollWidth-6)?"1":"0"};ed();if(!n._w){n._w=1;n.addEventListener("scroll",ed,{passive:true})}}
+const edBtn=(k,id)=>canEdit?`<div class="row"><button class="btn" data-ed="${k}:${id}">Editar</button></div>`:"";
+function members(key){return D.chars.map(c=>get("char",c)).filter(c=>(c.circle||"").toLowerCase().includes(key.toLowerCase()))}
+function memberList(key){const L=members(key);if(!L.length)return "<p><i>Sin miembros asignados.</i></p>";return `<div class="mem">${L.map(c=>{const t=/confirmar/i.test(c.circle||"");return `<span class="mchip${t?" tbc":""}" title="${esc(c.role)}${t?" · por confirmar":""}">${c.img?`<img src="${esc(c.img)}" alt="">`:`<b>${esc((c.name||"?")[0])}</b>`}${esc(c.name)}${t?" *":""}</span>`}).join("")}</div>`}
+function photo(o){return `<div class="photo">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.name)}">`:"Sin imagen"}</div>`}
+function render(){if(!D)return;nav();const k=cur(),m=$("#main");
+ if(k=="inicio"){const s=get("summary",{id:"s",text:D.summary});
+  const first=(D.chapters[0]||{}).id||"";
+  const TI={capitulos:"carta_porche_2.jpg",personajes:"baile_christian_grace_2.jpg",circulos:"copa_estandartes.jpg",anillo:"anillo_piedras.jpg",elite:"ritual_umbral.jpg",lugares:"p_palacio_ashenford.jpg",tradiciones:"eric_torneo.jpg",cronologia:"hermanos_1815b.jpg",resumenes:"p_aula_blackwell.jpg"};
+  const SC=[["p_umbral.jpg","El Umbral","Veritas hic sola: aquí solo la verdad. Dentro nadie puede mentir.","lugares"],["p_tejado_capilla.jpg","El tejado de la capilla","Chocolate de naranja, cohetes y un anillo que se enfría.","lugares"],["baile_christian_grace_2.jpg","El baile de primavera","Un baile antes de que se acabe todo.","galeria"],["carta_porche_2.jpg","La carta","Dos sobres lacrados y una sonrisa para que nadie se preocupe.","galeria"],["anillo_mano.jpg","El anillo","Siete piedras, un puente y un precio por cada deseo.","anillo"]];
+  const sc=SC[Math.floor(Math.random()*SC.length)];
+  m.innerHTML=`<div class="ban"><img src="p_umbral.jpg" alt=""><div class="cap"><small>Libro I</small><h1>Bellcroft Academy</h1><p>El anillo del Umbral</p><button class="btn p" data-ch="${first}">Empezar a leer</button><button class="btn" data-k="personajes">Conocer a los personajes</button></div></div>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${TABS.slice(1,10).map(([t,l])=>`<button class="tile" data-k="${t}">${TI[t]?`<div class="ti"><img src="${TI[t]}" alt="" loading="lazy"></div>`:""}<b>${l}</b><span>${tileSub(t)}</span></button>`).join("")}</div>
+  <div class="hero"><img src="portada.jpg" alt="Portada de Bellcroft Academy: El anillo del Umbral"><div><p class="tag">De qué trata</p><p>${esc(s.text)}</p>${edBtn("summary","s")}</div></div>
+  <div class="srch"><input type="search" id="gq" placeholder="Buscar un personaje, un lugar, una escena o una palabra del libro…" autocomplete="off"><div class="res" id="gres"></div></div>
+  <div class="feat"><img src="${sc[0]}" alt="${esc(sc[1])}"><div><p class="tag">Escena destacada</p><h3>${esc(sc[1])}</h3><p>${esc(sc[2])}</p><div class="row"><button class="btn" data-k="${sc[3]}">Verla en su sección</button></div></div></div>`;
+  const gq=$("#gq");if(gq)gq.addEventListener("input",()=>{const q=gq.value.trim().toLowerCase(),R=$("#gres");if(q.length<3){R.innerHTML="";return}
+   const H=[];const add=(tab,hash,kind,name,txt)=>{const i=(name+" "+txt).toLowerCase().indexOf(q);if(i>=0)H.push(`<button data-go="${hash}"><b>${esc(name)}</b><span>${kind} · ${esc((name+" "+txt).slice(Math.max(0,i-30),i+90))}</span></button>`)};
+   D.chars.forEach(c=>{c=get("char",c);add("personajes","personajes","Personaje",c.name,(c.role||"")+" "+(c.bio||""))});
+   D.places.forEach(c=>{c=get("place",c);add("lugares","lugares","Lugar",c.name,c.text||"")});
+   D.trad.forEach(c=>{c=get("trad",c);add("tradiciones","tradiciones","Tradición",c.name,c.text||"")});
+   D.chapters.forEach(c=>{c=get("ch",c);add("capitulos","capitulos-"+c.id,"Capítulo",c.title,c.text||"")});
+   R.innerHTML=H.slice(0,12).join("")||"<p class='note'>Sin resultados.</p>"});}
+ else if(k=="resumenes"){m.innerHTML=`<h2>Resúmenes</h2><p class="lead">La historia entera y cada capítulo en pocas líneas. Pulsa un capítulo para leerlo.</p><details class="full"><summary>La historia completa (con spoilers)</summary><p>${esc(D.full||"")}</p></details><div>${D.chapters.map(x=>{x=get("ch",x);return `<button class="sumr" data-ch="${x.id}"><span class="n">${esc(x.num.length>3?(x.num=="Prólogo"?"Pról.":x.num):x.num.padStart(2,"0"))}</span><span class="t">${esc(x.title)}</span><p>${esc(x.sum||"")}</p></button>`}).join("")}</div>`}
+ else if(k=="capitulos"){const id=(location.hash.split("-")[1])||"";const i=D.chapters.findIndex(x=>x.id==id);
+  if(i<0){const f=($("#q")||{}).value||"";
+   m.innerHTML=`<h2>Capítulos</h2><p class="lead">${D.chapters.length} piezas: prólogo, capítulos numerados y coda, por orden de lectura.</p><div class="chs">${D.chapters.map(x=>{x=get("ch",x);const w=x.text.split(/\s+/).length;return `<button data-ch="${x.id}"><span class="n">${esc(x.num.length>3?x.num:x.num.padStart(2,"0"))}</span><span class="t">${esc(x.title)}</span><span class="w">${w.toLocaleString("es")} palabras</span></button>`}).join("")}</div>`;}
+  else{const x=get("ch",D.chapters[i]);const p=D.chapters[i-1],n=D.chapters[i+1];
+   m.innerHTML=`<div class="bar"><button class="btn" data-back="1">← Índice</button>${p?`<button class="btn" data-ch="${p.id}">‹ Anterior</button>`:""}${n?`<button class="btn" data-ch="${n.id}">Siguiente ›</button>`:""}<button class="btn" data-fs="-1">A−</button><button class="btn" data-fs="1">A+</button>${canEdit?`<button class="btn" data-ed="ch:${x.id}">Editar texto</button>`:""}</div><p class="tag" style="text-align:center">${esc(x.num.length>3?x.num:"Capítulo "+x.num)}</p><h2 style="text-align:center;margin-bottom:22px">${esc(x.title)}</h2><div class="read">${x.text.split(/\n\n+/).map(q=>`<p>${esc(q)}</p>`).join("")}</div><div class="bar" style="justify-content:center;margin-top:30px">${n?`<button class="btn p" data-ch="${n.id}">Siguiente: ${esc(n.title)} ›</button>`:""}</div>`;scrollTo(0,0)}}
+ else if(k=="personajes")m.innerHTML=`<h2>Personajes</h2><p class="lead">El elenco de Bellcroft, con su Círculo y su papel en la historia.</p><div class="grid">${D.chars.map(c=>{c=get("char",c);return `<div class="card">${photo(c)}<h3>${esc(c.name)}</h3><div class="tag">${esc(c.role)}</div><div class="note">${esc(c.circle)}</div><p>${esc(c.bio)}</p>${canEdit?`<div class="row"><button class="btn" data-ed="char:${c.id}">Editar</button><button class="btn" data-up="char:${c.id}">Subir foto</button></div>`:""}</div>`}).join("")}</div>`;
+ else if(k=="circulos")m.innerHTML=`<h2>Los cuatro Círculos</h2><p class="lead">Cuatro Círculos, uno por cada familia fundadora de Bellcroft. Comunidades académicas a las que se pertenece durante cinco cursos y, si se quiere, toda la vida.</p><div class="grid">${D.circles.map(c=>{c=get("circ",c);return `<div class="card circ" style="--c:${esc(c.color)}"><h3>${esc(c.name)}</h3><div class="tag">${esc(c.theme)}</div><p><b>Familia fundadora:</b> ${esc(c.family)}</p><p><b>Insignia:</b> ${esc(c.sign)} · ${esc(c.colorname)}</p><p><b>Residencia:</b> ${esc(c.residence)}</p><p><b>Clases:</b> ${esc(c.classes)}</p><p>${esc(c.desc)}</p><p><b>Miembros:</b></p>${memberList("Círculo "+c.name)}${edBtn("circ",c.id)}</div>`}).join("")}</div><h2 style="margin-top:34px">Fuera de los cuatro Círculos</h2><div class="grid"><div class="card"><h3>Círculo del Umbral</h3><div class="tag">Sociedad secreta</div>${memberList("Círculo del Umbral")}</div><div class="card"><h3>Profesorado y personal</h3>${memberList("Profesorado")}${memberList("Personal")}</div></div><p class="note" style="margin-top:12px">* Asignación por confirmar: no consta en el libro todavía. Se cambia desde la ficha del personaje (campo Círculo).</p><h2 style="margin-top:34px">Tramas</h2><div class="list">${D.plots.map(p=>{p=get("plot",p);return `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${edBtn("plot",p.id)}</div>`}).join("")}</div>`;
+ else if(SIMPLE[k]){const[kind,t,lead,lay]=SIMPLE[k];const arr=D[KINDS[kind][0]];
+  const body=lay=="tl"?`<div class="tl">${arr.map(o=>{o=get(kind,o);return `<div><b>${esc(o.name)}</b><br>${esc(o.text)}${edBtn(kind,o.id)}</div>`}).join("")}</div>`:`<div class="${lay=="grid"?"grid":"list"}">${arr.map(o=>{o=get(kind,o);return lay=="grid"?`<div class="card"><h3>${esc(o.name)}</h3>${o.img?`<img src="${esc(o.img)}" alt="${esc(o.name)}" style="width:100%;max-height:440px;object-fit:cover;margin:8px 0">`:""}<p>${esc(o.text)}</p>${edBtn(kind,o.id)}${canEdit&&kind=="place"?`<div class="row"><button class="btn" data-up="place:${o.id}">Subir imagen</button></div>`:""}</div>`:`<div class="item"><h3>${esc(o.name)}</h3>${o.img?`<img src="${esc(o.img)}" alt="${esc(o.name)}" style="width:100%;max-height:440px;object-fit:cover;margin:8px 0">`:""}<p>${esc(o.text)}</p>${edBtn(kind,o.id)}${canEdit&&kind=="place"?`<div class="row"><button class="btn" data-up="place:${o.id}">Subir imagen</button></div>`:""}</div>`}).join("")}</div>`;
+  const ban=k=="anillo"?`<img src="anillo_mano.jpg" alt="La mano de Grace con el anillo de siete piedras y Christian detrás" style="width:100%;display:block;margin:0 0 6px;border:1px solid var(--line)"><p class="note" style="margin:0 0 18px">La mano de Grace con el anillo, y Christian detrás.</p><img src="anillo_piedras.jpg" alt="El anillo de las siete piedras" style="width:100%;display:block;margin:0 0 6px;border:1px solid var(--line)"><p class="note" style="margin:0 0 22px">Las siete piedras sobre terciopelo granate.</p>`:"";
+  m.innerHTML=`<h2>${t}</h2><p class="lead">${lead}</p>${ban}${body}`}
+ else if(k=="torneo")m.innerHTML=`<h2>La Copa de los Cuatro Círculos</h2><p class="lead">Cada cuatro años, en noviembre, Véritas, Novaris, Aurelis y Elyria compiten en cuatro pruebas: Palabra (Aurelis), Engranaje (Novaris), Lienzo (Elyria) y Archivo (Véritas). La final llena las gradas bajo los estandartes de cada Círculo. En el libro I gana Eric por Aurelis y Grace queda segunda; al final llega una delegada de Sainte-Aurore con una estrella de siete puntas.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${D.copa.map(c=>{c=get("copa",c);return `<div class="card">${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)}" style="width:100%">`:`<div class="photo" style="aspect-ratio:3/2">Sin imagen</div>`}<h3>${esc(c.name)}</h3><p>${esc(c.text)}</p>${canEdit?`<div class="row"><button class="btn" data-ed="copa:${c.id}">Editar</button><button class="btn" data-up="copa:${c.id}">Subir imagen</button></div>`:""}</div>`}).join("")}</div><h3 style="margin-top:30px">Cinco días que lo cambian todo</h3><p>Durante cinco días, Bellcroft se transforma. Los alumnos visten las bufandas de su Círculo (azul noche de Aurelis, verde inglés de Novaris, granate de Véritas y marfil de Elyria) y el comedor se organiza por mesas de cada Círculo, llenas de banderas, rivalidad y espíritu de equipo.</p><p><b>Lunes:</b> inauguración y desfile de estandartes. <b>Martes:</b> Palabra (Aurelis). <b>Miércoles:</b> Engranaje (Novaris). <b>Jueves:</b> Lienzo (Elyria). <b>Viernes:</b> Archivo (Véritas) y la gran final con entrega de la Copa. Gana el Círculo con más puntos y elige la música del baile de invierno.</p><p>Es el mayor evento del colegio, y una experiencia que algunos alumnos solo viven una vez en todos sus años en Bellcroft.</p>`;
+ else if(k=="galeria")m.innerHTML=`<h2>Galería</h2><p class="lead">Arte conceptual del libro: portada, elenco y las referencias de Eric y Christian.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${[["portada.jpg","Concepto de portada"],["carta_porche_2.jpg","La carta de Bellcroft: Grace y Mike en el porche"],["hermanos_1815b.jpg","Christian y Henrik, 1815"],["familia_carter.jpg","La familia Carter: Richard, Charlotte, Eric y Emily"],["escenas_2.jpg","Escenas clave 2: duelo, iniciación de Eric y el triángulo"],["ritual_umbral.jpg","El Círculo del Umbral: sala del ritual"],["baile_christian_grace_2.jpg","Christian y Grace: el baile de primavera"],["grace_baile.jpg","Grace en el baile: vestido de época"],["grace_hallazgo.jpg","Grace encuentra el anillo bajo las tablas del suelo"],["retratos_realistas.jpg","Retratos: Alex, Eleanor, Dani, Walter, Victoria, Margaret y Richard"],["elenco_cuerpo.jpg","Elenco principal: edades, alturas y rasgos"],["elenco_apellidos.jpg","El elenco con apellidos y Círculos"],["grupo_escalera.jpg","El grupo en las escaleras de Bellcroft"],["ref4.jpg","Eric y Christian en Bellcroft"],["ref2.jpg","Eric y Grace en la fiesta"],].map(([u,t])=>`<div class="card"><img src="${u}" alt="${t}" style="width:100%"><h3>${t}</h3></div>`).join("")}</div>`;
+}
+function tileSub(t){return {capitulos:D.chapters.length+" piezas",resumenes:"Cada capítulo, en pocas líneas",personajes:D.chars.length+" fichas",circulos:"Véritas, Novaris, Aurelis, Elyria",anillo:"Reglas y deseos",elite:"La sociedad secreta",lugares:D.places.length+" escenarios",tradiciones:"Copa, bailes, fiestas",cronologia:"1795 a mayo"}[t]||""}
+document.addEventListener("click",e=>{const t=e.target;
+ const go=t.closest("[data-go]");if(go){location.hash=go.dataset.go;return}
+ const k=t.closest("[data-k]");if(k){location.hash=k.dataset.k;return}
+ if(t.id=="th"){const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";return}
+ const c=t.closest("[data-ch]");if(c){location.hash="capitulos-"+c.dataset.ch;return}
+ if(t.dataset.back){location.hash="capitulos";return}
+ if(t.dataset.fs){const r=$(".read");const v=parseFloat(getComputedStyle(r).fontSize)+ +t.dataset.fs*2;r.style.setProperty("--fs",v+"px");return}
+ if(t.dataset.ed)edit(t.dataset.ed);
+ if(t.dataset.up)upload(t.dataset.up);
+});
+window.addEventListener("hashchange",render);
+function item(kind,id){if(kind=="summary")return{id:"s",text:D.summary};return D[KINDS[kind][0]].find(x=>x.id==id)}
+function edit(key){const[kind,id]=key.split(":");const o=get(kind,item(kind,id));const fs=KINDS[kind][1];
+ $("#main").innerHTML=`<h2>Editar</h2><div class="card">${fs.map(f=>`<p class="tag">${f}</p>${["bio","text","desc","sign"].includes(f)?`<textarea id="f_${f}" style="${f=="text"&&kind=="ch"?"min-height:60vh":""}">${esc(o[f])}</textarea>`:`<input type="text" id="f_${f}" value="${esc(o[f])}">`}`).join("")}<div class="row"><button class="btn p" id="sv">Guardar</button><button class="btn" id="cn">Cancelar</button></div></div>`;
+ $("#cn").onclick=render;$("#sv").onclick=()=>{const p={};fs.forEach(f=>p[f]=$("#f_"+f).value);save(kind,id,p)}}
+function upload(key){const[kind,id]=key.split(":");const i=document.createElement("input");i.type="file";i.accept="image/*";
+ i.onchange=async()=>{const f=i.files[0];if(!f||!assets){$("#stat").textContent="Subida no disponible.";return}
+  try{const r=await assets.upload(f);await save(kind,id,{img:r.url})}catch(e){$("#stat").textContent="No se pudo subir: "+(e.code||e.message)}};i.click()}
+boot();
+</script>
